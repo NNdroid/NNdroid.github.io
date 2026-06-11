@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy - Stun (app.fjj.stun)</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            color: #334155;
+            background-color: #f8fafc;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+        .wrapper {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        .container {
+            background-color: #ffffff;
+            padding: 45px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            border: 1px solid #e2e8f0;
+        }
+        .header {
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 25px;
+            margin-bottom: 30px;
+        }
+        h1 {
+            font-size: 24pt;
+            color: #0f172a;
+            margin: 0 0 10px 0;
+            font-weight: 700;
+        }
+        h2 {
+            font-size: 14pt;
+            color: #1e293b;
+            margin-top: 30px;
+            margin-bottom: 12px;
+            font-weight: 600;
+            border-left: 4px solid #3b82f6;
+            padding-left: 12px;
+        }
+        p {
+            font-size: 11pt;
+            margin: 0 0 16px 0;
+            color: #475569;
+            text-align: justify;
+        }
+        ul {
+            margin: 0 0 16px 0;
+            padding-left: 24px;
+        }
+        li {
+            font-size: 11pt;
+            color: #475569;
+            margin-bottom: 8px;
+        }
+        .badge-container {
+            background-color: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 25px 0;
+        }
+        .badge-title {
+            font-weight: 700;
+            color: #1e40af;
+            margin-bottom: 5px;
+            font-size: 11pt;
+        }
+        .badge-desc {
+            margin: 0;
+            color: #1e3a8a;
+            font-size: 10.5pt;
+        }
+        .meta-info {
+            font-size: 10pt;
+            color: #94a3b8;
+            margin-bottom: 5px;
+        }
+        .footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #e2e8f0;
+            font-size: 9.5pt;
+            color: #64748b;
+            text-align: center;
+        }
+        code {
+            font-family: Consolas, Monaco, monospace;
+            background-color: #f1f5f9;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 10pt;
+            color: #0f172a;
+        }
+    </style>
+</head>
+<body>
+
+<div class="wrapper">
+    <div class="container">
+        <div class="header">
+            <h1>Privacy Policy</h1>
+            <div class="meta-info"><strong>Application Name:</strong> Stun</div>
+            <div class="meta-info"><strong>Package Name:</strong> app.fjj.stun</div>
+            <div class="meta-info"><strong>Developer:</strong> NNdroid</div>
+            <div class="meta-info"><strong>Last Updated:</strong> June 2026</div>
+        </div>
+
+        <p>This Privacy Policy governs the use of the mobile application <strong>Stun</strong> (hereinafter referred to as the "Application"), created and maintained by <strong>NNdroid</strong> (hereinafter referred to as the "Developer").</p>
+        
+        <p>The Application is built as an open-source, high-performance network utility designed to enhance user privacy, secure network traffic, and bypass Deep Packet Inspection (DPI) to ensure free access to the internet. It utilizes standard SSH tunneling complemented by <code>udpgw</code> technology to achieve comprehensive TCP and UDP network proxy functionality.</p>
+
+        <div class="badge-container">
+            <div class="badge-title">🔒 Absolute Zero-Data Commitment</div>
+            <p class="badge-desc">The Developer firmly believes in fundamental digital privacy. The Application is explicitly engineered to ensure that no user data is ever collected, monitored, transmitted, or commercialized. Your data belongs entirely to you.</p>
+        </div>
+
+        <h2>1. Information Collection and Sharing</h2>
+        <p>The Application operates under a strict zero-collection policy:</p>
+        <ul>
+            <li><strong>No Personal Information:</strong> The Application does not collect, harvest, or request any Personally Identifiable Information (PII), such as names, email addresses, phone numbers, or hardware IDs.</li>
+            <li><strong>No User Accounts:</strong> There is no registration system, login requirement, or profile creation. You can utilize all core functionalities immediately upon installation without identification.</li>
+            <li><strong>No Analytical Tracking:</strong> The Application does not contain any third-party analytics SDKs, crash-reporting trackers, or behavioral profiling tools.</li>
+            <li><strong>No Advertisements:</strong> The Application is completely ad-free and contains no advertising networks that could track your device or cross-app activities.</li>
+        </ul>
+
+        <h2>2. Android VpnService Utilization</h2>
+        <p>To fulfill its core function as a network proxy and DPI circumvention tool, the Application requires the use of the Android <code>VpnService</code> framework.</p>
+        <ul>
+            <li><strong>Purpose:</strong> The <code>VpnService</code> is utilized strictly to establish a local secure network interface, allowing the device to intercept and route outbound TCP and UDP network packets through your self-configured SSH tunnel.</li>
+            <li><strong>Data Encryption & Security:</strong> All network traffic routed through the <code>VpnService</code> is processed entirely on your local device and encrypted directly using standard Secure Shell (SSH) cryptographic protocols before transmitted to your target server.</li>
+            <li><strong>No Interception:</strong> The Developer does not intercept, inspect, logs, or store any network traffic, browsing history, DNS queries, or transferred data flowing through the established VPN connection.</li>
+        </ul>
+
+        <h2>3. Local Storage and Data Persistence</h2>
+        <p>All configurations, including SSH server credentials, port settings, and proxy preferences, are stored exclusively within the private, isolated local storage of your Android device allocated to the Application. This data is never synchronized to any cloud server maintained by the Developer. You can wipe this information completely at any time by clearing the Application's cache/data via Android System Settings or by uninstalling the Application.</p>
+
+        <h2>4. Open Source Transparency</h2>
+        <p>In alignment with our commitment to transparency and cryptographic integrity, the Application is completely open-source. The underlying codebase is publicly auditable, allowing security researchers and the global developer community to verify that the Application behaves exactly as documented and contains no hidden data collection mechanisms, backdoors, or malicious components.</p>
+
+        <h2>5. Children's Privacy</h2>
+        <p>Since the Application does not collect any personal information whatsoever, it does not knowingly or unknowingly collect any data from children under the age of 13 (or any other age groups). It is completely safe and fully compliant with global child protection regulations.</p>
+
+        <h2>6. Changes to This Privacy Policy</h2>
+        <p>The Developer may update this Privacy Policy from time to time to reflect modifications to the Application's design or compliance requirements. However, our fundamental core philosophy regarding complete anonymity and zero data collection will never change. Any updates will be made visible by updating the "Last Updated" date at the top of this document.</p>
+
+        <h2>7. Contact Information</h2>
+        <p>If you have any questions regarding this Privacy Policy, the open-source repository, or the operation of the Application, please feel free to reach out via our official developer channels or open an issue on the open-source code repository.</p>
+
+        <div class="footer">
+            &copy; 2026 NNdroid. Distributed openly under standard open-source licensing.
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
