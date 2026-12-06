@@ -113,7 +113,7 @@
             <div class="meta-info"><strong>Application Name:</strong> Stun</div>
             <div class="meta-info"><strong>Package Name:</strong> app.fjj.stun</div>
             <div class="meta-info"><strong>Developer:</strong> NNdroid</div>
-            <div class="meta-info"><strong>Last Updated:</strong> June 2026</div>
+            <div class="meta-info"><strong>Last Updated:</strong> December 7, 2026</div>
         </div>
 
         <p>This Privacy Policy governs the use of the mobile application <strong>Stun</strong> (hereinafter referred to as the "Application"), created and maintained by <strong>NNdroid</strong> (hereinafter referred to as the "Developer").</p>
@@ -121,40 +121,50 @@
         <p>The Application is built as an open-source, high-performance network utility designed to enhance user privacy, secure network traffic, and bypass Deep Packet Inspection (DPI) to ensure free access to the internet. It utilizes standard SSH tunneling complemented by <code>udpgw</code> technology to achieve comprehensive TCP and UDP network proxy functionality.</p>
 
         <div class="badge-container">
-            <div class="badge-title">🔒 Absolute Zero-Data Commitment</div>
-            <p class="badge-desc">The Developer firmly believes in fundamental digital privacy. The Application is explicitly engineered to ensure that no user data is ever collected, monitored, transmitted, or commercialized. Your data belongs entirely to you.</p>
+            <div class="badge-title">🔒 Privacy by design</div>
+            <p class="badge-desc">Stun has no developer-operated user-account, analytics, or advertising backend. Device data is processed locally for the features you enable. Selected network traffic is forwarded to the remote endpoint you configure, and limited app-inventory information can be returned to clients you authorize through the on-device WebUI or MCP service. The sections below explain these data flows and their limits.</p>
         </div>
 
-        <h2>1. Information Collection and Sharing</h2>
-        <p>The Application operates under a strict zero-collection policy:</p>
+        <h2>1. Information Processed on Your Device</h2>
+        <p>Stun does not require an account and does not ask you to register with the Developer. It does not include third-party advertising networks or analytics SDKs, and it does not send analytics or advertising identifiers to Developer-operated servers. Some device information is nevertheless accessed locally when you use features that require it:</p>
         <ul>
-            <li><strong>No Personal Information:</strong> The Application does not collect, harvest, or request any Personally Identifiable Information (PII), such as names, email addresses, phone numbers, or hardware IDs.</li>
-            <li><strong>No User Accounts:</strong> There is no registration system, login requirement, or profile creation. You can utilize all core functionalities immediately upon installation without identification.</li>
-            <li><strong>No Analytical Tracking:</strong> The Application does not contain any third-party analytics SDKs, crash-reporting trackers, or behavioral profiling tools.</li>
-            <li><strong>No Advertisements:</strong> The Application is completely ad-free and contains no advertising networks that could track your device or cross-app activities.</li>
+            <li><strong>Installed-app inventory:</strong> The phone app uses Android package visibility (including <code>QUERY_ALL_PACKAGES</code>) to read app names, package identifiers, version details, and system-app status for the per-app routing selector. The app also uses the current filter-selection state to display your routing choices. An affirmative in-app disclosure is shown before this inventory is loaded. If you decline, the app list and per-app routing selector remain unavailable; other Stun features continue to work.</li>
+            <li><strong>Optional app-usage information:</strong> Only if you separately grant Android's Usage Access, Stun may read up to the previous seven days of app-usage records to identify frequently used apps in the selector. This usage history is processed on the device and is not returned by the WebUI or MCP app-inventory endpoints.</li>
+            <li><strong>Local configuration:</strong> Profile details, server addresses, credentials, routing preferences, and app-filter selections are stored in the app's private device storage. Information you enter into a profile may contain sensitive credentials; protect access to your device.</li>
+            <li><strong>No developer account or telemetry:</strong> Stun does not operate a user-account service and does not automatically upload the installed-app inventory or app-usage history to NNdroid-operated cloud servers.</li>
         </ul>
 
-        <h2>2. Android VpnService Utilization</h2>
-        <p>To fulfill its core function as a network proxy and DPI circumvention tool, the Application requires the use of the Android <code>VpnService</code> framework.</p>
+        <h2>2. VPN, Proxy, and Network Traffic</h2>
+        <p>Depending on the service mode you select, Stun uses Android's <code>VpnService</code> framework or a root-enabled transparent-proxy (TProxy) service to route the traffic selected by your profile. It does not mean that every app or every connection on the device is necessarily routed; routing follows your configured service mode, app filters, and network rules.</p>
         <ul>
-            <li><strong>Purpose:</strong> The <code>VpnService</code> is utilized strictly to establish a local secure network interface, allowing the device to intercept and route outbound TCP and UDP network packets through your self-configured SSH tunnel.</li>
-            <li><strong>Data Encryption & Security:</strong> All network traffic routed through the <code>VpnService</code> is processed entirely on your local device and encrypted directly using standard Secure Shell (SSH) cryptographic protocols before transmitted to your target server.</li>
-            <li><strong>No Interception:</strong> The Developer does not intercept, inspect, logs, or store any network traffic, browsing history, DNS queries, or transferred data flowing through the established VPN connection.</li>
+            <li><strong>Local routing metadata:</strong> To make routing decisions and display active connections, Stun processes connection metadata on the device. This can include destination IP addresses, DNS names, TLS server names (SNI) when available, connection state, timing, and traffic counters. This processing is part of the routing and connection-status features.</li>
+            <li><strong>Traffic forwarding:</strong> Traffic selected for proxying is forwarded through the transport and remote endpoint/node that you configure. Stun does not operate or control that remote node.</li>
+            <li><strong>Encryption:</strong> SSH tunnel sessions encrypt their tunneled payloads. Some custom transports also provide Noise-based encryption. Optional outer TLS protects the transport layer where enabled; disabling outer TLS does not disable an inner SSH or Noise encryption layer when that layer is used. The exact protection depends on the selected tunnel type and configuration.</li>
+            <li><strong>What intermediaries may see:</strong> Depending on the selected transport and any proxy, CDN, or reverse-proxy configuration, an intermediary may observe connection endpoints, host names or request paths, request headers, timing, and data volume. The operator of your selected remote node may see destination metadata and traffic that is not protected by end-to-end encryption, and may apply its own logging or retention practices. Stun cannot control those operators or their policies.</li>
+            <li><strong>Developer access:</strong> NNdroid does not receive a copy of your routed traffic or connection history through a Developer-operated VPN gateway. Your configured remote node and any intermediaries are separate services selected and controlled by you.</li>
         </ul>
 
-        <h2>3. Local Storage and Data Persistence</h2>
-        <p>All configurations, including SSH server credentials, port settings, and proxy preferences, are stored exclusively within the private, isolated local storage of your Android device allocated to the Application. This data is never synchronized to any cloud server maintained by the Developer. You can wipe this information completely at any time by clearing the Application's cache/data via Android System Settings or by uninstalling the Application.</p>
+        <h2>3. Local Storage, Backups, and Data Persistence</h2>
+        <p>Application configuration and credentials are stored in the private storage allocated to Stun on your device. Stun does not automatically synchronize this local data to a cloud server operated by NNdroid. If you enable the optional WebDAV backup feature, backup data is encrypted on your device using your backup PIN before it is uploaded to the WebDAV server you configure. The WebDAV provider stores the encrypted backup and may still process ordinary connection/account metadata according to its own policy. Keep your backup PIN private; the Developer cannot recover it for you.</p>
 
-        <h2>4. Open Source Transparency</h2>
+        <h2>4. WebUI, MCP, and Remote Management</h2>
+        <p>Stun can run optional WebUI and Model Context Protocol (MCP) services on your device for local or remote management. These services are not hosted by NNdroid. Their reachability and authentication depend on the settings you enable and the network on which the device is exposed.</p>
+        <ul>
+            <li><strong>App inventory requests:</strong> After you accept the separate app-inventory disclosure, an MCP client able to access the service under its current authentication settings may request app names, package identifiers, system-app status, and filter-selection status. A WebUI client able to access its service may also receive app version details and request app icons. The app-usage history described above is not returned by these endpoints.</li>
+            <li><strong>Other remote-management data:</strong> Depending on the endpoint and permissions configured in Stun, a client able to access the service may read device/VPN status, profile details (saved credential fields are masked in profile-read responses), and logs, or issue management commands. Clients may also submit profile changes, including new credentials, when using the corresponding management tools. Review the authentication settings and only expose these services to clients and networks you trust.</li>
+            <li><strong>Your responsibility:</strong> Use strong authentication where available, avoid exposing management ports to untrusted networks, and disable WebUI/MCP access when it is not needed. The in-app app-inventory consent does not replace the service's authentication controls.</li>
+        </ul>
+
+        <h2>5. Open Source Transparency</h2>
         <p>In alignment with our commitment to transparency and cryptographic integrity, the Application is completely open-source. The underlying codebase is publicly auditable, allowing security researchers and the global developer community to verify that the Application behaves exactly as documented and contains no hidden data collection mechanisms, backdoors, or malicious components.</p>
 
-        <h2>5. Children's Privacy</h2>
-        <p>Since the Application does not collect any personal information whatsoever, it does not knowingly or unknowingly collect any data from children under the age of 13 (or any other age groups). It is completely safe and fully compliant with global child protection regulations.</p>
+        <h2>6. Children's Privacy</h2>
+        <p>Stun is a general-purpose network utility and is not designed specifically for children. The app does not require account registration, but it does process device-level app inventory and network metadata as described above. Parents and guardians should supervise use of network-management features and the permissions granted on a child's device. We do not knowingly collect personal information from children through a Developer-operated account or analytics service.</p>
 
-        <h2>6. Changes to This Privacy Policy</h2>
-        <p>The Developer may update this Privacy Policy from time to time to reflect modifications to the Application's design or compliance requirements. However, our fundamental core philosophy regarding complete anonymity and zero data collection will never change. Any updates will be made visible by updating the "Last Updated" date at the top of this document.</p>
+        <h2>7. Changes to This Privacy Policy</h2>
+        <p>This policy may be updated when Stun's features, data flows, or compliance obligations change. The "Last Updated" date at the top of this document identifies the current revision. Material changes to in-app data access or purposes may also require a renewed in-app disclosure and consent.</p>
 
-        <h2>7. Contact Information</h2>
+        <h2>8. Contact Information</h2>
         <p>If you have any questions regarding this Privacy Policy, the open-source repository, or the operation of the Application, please feel free to reach out via our official developer channels or open an issue on the open-source code repository.</p>
 
         <div class="footer">
